@@ -1,0 +1,21 @@
+=== Explainable CCTV Anomaly Detection — Evaluation Report ===
+Checkpoint: outputs/checkpoints/best_model.pt (Epoch 2)
+Total Test Clips: 1339
+
+[1] Standard Inference (Threshold = 0.4)
+    AUC-ROC:          0.8149
+    Accuracy:         0.7371
+    Precision:        0.8404
+    Recall:           0.5751
+    F1-Score:         0.6829
+    False Alarm Rate: 0.1059 (10.59%)
+
+[2] Uncertainty-Aware Inference (MC Samples = 10, Max Std = 0.05)
+    AUC-ROC:          0.8139
+    Accuracy:         0.7095
+    Precision:        0.8358
+    Recall:           0.5099
+    F1-Score:         0.6334
+    False Alarm Rate: 0.0971 (9.71%)
+    Mean Uncertainty: 0.0364
+    Flagged for Operator Review: 49 clips

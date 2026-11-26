@@ -1,0 +1,29 @@
+project:
+  name: "explainable-cctv-anomaly-detection"
+  seed: 42
+  device: "cuda"
+  use_amp: true                    # Mixed precision for 4GB VRAM (RTX 2050)
+
+paths:
+  raw_data: "data/raw"             # Matches your extracted Train/ and Test/ folders
+  processed_data: "data/processed"
+  checkpoints: "outputs/checkpoints"
+  logs: "outputs/logs"
+  explanations: "outputs/explanations"
+
+data:
+  dataset_name: "UCF-Crime"
+  input_type: "frames"             # Pre-extracted .png frames
+  clip_length: 16                  # Frames per temporal segment
+  frame_size: [224, 224]
+  num_segments: 32                 # Standard UCF-Crime MIL segments per video
+  batch_size: 4                    # Safe default for 4GB VRAM
+  num_workers: 2
+
+training:
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0005
+  optimizer: "adamw"
+  scheduler: "cosine"
+  early_stopping_patience: 10

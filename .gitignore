@@ -1,0 +1,15 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Raw dataset (too large for GitHub)
+data/raw/
+
+# Large model checkpoints (remove if best_model.pt is under 100MB and you want to upload it)
+outputs/checkpoints/*.pt
+outputs/checkpoints/*.onnx
+
+# Temporary outputs
+outputs/explanations/dashboard_*.png
+.DS_Store

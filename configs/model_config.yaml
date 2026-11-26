@@ -1,0 +1,41 @@
+# Objective 1: Spatial feature extraction & attention localization
+spatial:
+  backbone: "mobilenetv3_large_100"   # Fast & edge-ready; can swap to "vit_tiny_patch16_224"
+  pretrained: true
+  feature_dim: 512
+  freeze_backbone: true               # Unfreeze top blocks during fine-tuning
+  use_spatial_attention: true
+
+# Objective 2: Adaptive temporal learning
+temporal:
+  architecture: "transformer"         # Options: "transformer" or "bilstm"
+  hidden_dim: 256
+  num_layers: 2
+  num_heads: 4
+  dropout: 0.3
+  adaptive_window: true
+
+# Objective 3: Multimodal intelligent fusion
+fusion:
+  modalities: ["rgb", "optical_flow"] # Secondary cues: optical_flow / motion_diff
+  fusion_type: "cross_attention"      # Options: "cross_attention" or "gated"
+  fused_dim: 256
+
+# Objective 4: Explainable anomaly reasoning
+explainability:
+  methods: ["grad_cam", "shap", "lime"]
+  target_layer: "conv_head"
+  save_overlays: true
+
+# Objective 5: Uncertainty-aware decision making
+uncertainty:
+  method: "mc_dropout"
+  mc_samples: 10                      # Forward passes for epistemic uncertainty
+  anomaly_threshold: 0.5
+  max_uncertainty_threshold: 0.15     # Suppresses high-uncertainty false positives
+
+# Real-time edge deployment
+deployment:
+  export_format: "onnx"
+  fp16: true
+  target_fps: 25
