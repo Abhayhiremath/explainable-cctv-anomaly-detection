@@ -11,16 +11,18 @@ An end-to-end, explainable, and uncertainty-aware deep learning framework for re
 - **Real-Time Edge Inference:** Exported to **ONNX** (`anomaly_model.onnx`), achieving **161.9 FPS** effective throughput (**98.85 ms** per 16-frame clip on CPU).
 - **Interactive Streamlit Dashboard:** Supports both **UCF-Crime Test Clips** and live **`.mp4` / `.avi` video uploads**.
 
-## Evaluation Results (UCF-Crime Test Set — 1,339 Clips)
+## Evaluation Results (CLIP ViT-B/16 + RTFM MIL — 573 Test Clips)
 
-| Metric | Result |
-| :--- | :--- |
-| **AUC-ROC** | **81.49%** |
-| **Accuracy** | **73.71%** |
-| **Precision** | **84.04%** |
-| **F1-Score** | **68.29%** |
-| **False Alarm Rate (FAR)** | **Reduced from 10.59% to 9.71%** (49 borderline clips routed to Operator Review) |
-| **CPU Inference Speed (ONNX)** | **161.9 FPS** (98.85 ms / 16-frame clip) |
+| Metric | Baseline (MobileNetV3 + BCE) | Upgraded (CLIP ViT-B/16 + RTFM MIL) |
+| :--- | :---: | :---: |
+| **AUC-ROC** | 81.49% | **94.34%** |
+| **Accuracy** | 73.71% | **87.61%** |
+| **Precision** | 84.04% | **83.23%** |
+| **Recall** | 57.52% | **93.14%** |
+| **F1-Score** | 68.29% | **87.90%** |
+| **Filtered FAR (MC Dropout)** | 9.71% | **11.15%** (down from 17.57% raw FAR) |
+
+![Algorithm Comparison](outputs/logs/algorithm_charts/all_algorithms_comparison.png)
 
 ## Project Structure
 ```text
