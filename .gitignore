@@ -1,15 +1,19 @@
+@"
 # Virtual environment
 venv/
 __pycache__/
 *.pyc
 
-# Raw dataset (too large for GitHub)
+# Raw dataset & extracted CLIP features (exceed GitHub 100 MB limit)
 data/raw/
+data/clip_features/
 
-# Large model checkpoints (remove if best_model.pt is under 100MB and you want to upload it)
+# Large model checkpoints (allow lightweight RTFM checkpoint)
 outputs/checkpoints/*.pt
 outputs/checkpoints/*.onnx
+!outputs/checkpoints/best_rtfm_model.pt
 
 # Temporary outputs
 outputs/explanations/dashboard_*.png
 .DS_Store
+"@ | Set-Content .gitignore
